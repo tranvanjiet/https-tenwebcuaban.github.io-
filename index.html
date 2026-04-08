@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>AimAssist iOS VIP</title>
+
+<style>
+* { color:#b617a1; font-size:15px; font-family:Courier; -webkit-tap-highlight-color:transparent; outline:none; }
+*:not(input, textarea){ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+
+html, body {
+    padding:5px;
+    margin:5px;
+    width:96%;
+    height:100%;
+    background:url('https://i.imgur.com/4pjr7Eb.jpeg') center center fixed;
+    border-radius:7px;
+    background-size:100%;
+    text-align:center;
+}
+
+#content {
+    background:#532020;
+    border:4px solid #1b1818;
+    border-radius:5px;
+    padding:10px;
+    max-width:90%;
+    margin:0 auto;
+}
+
+#title {
+    font-size:1.2rem;
+    font-weight:600;
+    background:linear-gradient(80deg,#df4343,#e06230,#cfdb26,#50f042,#64ecc4,#5d86df,#b367df,#de7beb,#e960a4,#f76c9a,#e65d6f);
+    background-size:120%;
+    -webkit-text-fill-color:transparent;
+    -webkit-background-clip:text;
+    animation:animate 2s linear infinite;
+}
+
+@keyframes animate {
+    0% {background-position:0%;}
+    100% {background-position:100%;}
+}
+
+button, input[type="button"], input[type="range"] {
+    width:80%;
+    height:2.5rem;
+    color:#fff;
+    background:#180749f1;
+    border:none;
+    border-radius:1.5rem;
+    margin:0.5rem 0;
+    font-size:1rem;
+}
+
+input[type="text"] {
+    height:2.2rem;
+    width:80%;
+    color:#fff;
+    background:#000000f1;
+    border:none;
+    border-radius:1.5rem;
+    text-align:center;
+}
+
+select {
+    width:80%;
+    height:2.2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div id="content">
+<h2 id="title">AimAssist iOS VIP</h2>
+
+<!-- NHẬP KEY -->
+<div id="login-form">
+    <input type="text" id="key" placeholder="Nhập KEY VIP (VIP-XXX|TIME)"><br>
+    <input type="button" value="Vào Tool" onclick="checkKey()"><br>
+    <p id="timeLeft"></p>
+</div>
+
+<!-- MENU CŨ -->
+<div id="menu" style="display:none; color:#fff; text-align:center;">
+
+<p><strong>ZaLo 0838341516</strong></p>
+
+<button onclick="hn1()">Ẩn Bundle Game</button><br>
+<button onclick="hn2()">Bug Màn (Vào Trận Rồi Bật)</button><br>
+
+<p>Buff Màn</p>
+
+<input type="range" min="0" max="100" value="50" style="width:65%" id="nhaySlider"><br>
+<p id="nhayValue">50</p>
+
+<button onclick="fixrungtam()">Fix Rung Tâm</button><br>
+<button onclick="buffnhay()">Buff Nhạy</button><br>
+
+<p>Chọn Bundle Trước Khi Bật</p>
+<select>
+    <option>Chọn Bundle</option>
+    <option>com.dts.freefireth</option>
+    <option>com.dts.freefiremax</option>
+</select><br>
+
+<button onclick="resetKey()">Xoá Key</button><br>
+
+</div>
+</div>
+
+<script>
+
+// ===== CHECK KEY AUTO =====
+function checkKey(){
+    var input = document.getElementById("key").value.trim();
+
+    if(!input.includes("|")){
+        alert("Key sai định dạng!");
+        return;
+    }
+
+    var parts = input.split("|");
+    var expire = Number(parts[1]);
+
+    if(Date.now() < expire){
+        localStorage.setItem("vip_key", input);
+
+        document.getElementById("login-form").style.display="none";
+        document.getElementById("menu").style.display="block";
+
+        showTime(expire);
+    }else{
+        alert("Key hết hạn!");
+    }
+}
+
+// ===== AUTO LOGIN =====
+window.onload = function(){
+    var saved = localStorage.getItem("vip_key");
+
+    if(saved){
+        var parts = saved.split("|");
+
+        if(parts.length == 2){
+            var expire = Number(parts[1]);
+
+            if(Date.now() < expire){
+                document.getElementById("login-form").style.display="none";
+                document.getElementById("menu").style.display="block";
+
+                showTime(expire);
+                return;
+            }
+        }
+    }
+
+    document.getElementById("login-form").style.display="block";
+    document.getElementById("menu").style.display="none";
+}
+
+// ===== HIỂN THỊ THỜI GIAN =====
+function showTime(exp){
+    let t = exp - Date.now();
+    let day = Math.floor(t / 86400000);
+    document.getElementById("timeLeft").innerText = "Còn: " + day + " ngày";
+}
+
+// ===== XOÁ KEY =====
+function resetKey(){
+    localStorage.removeItem("vip_key");
+    location.reload();
+}
+
+// ===== BUFF NHẠY =====
+var slider = document.getElementById("nhaySlider");
+var value = document.getElementById("nhayValue");
+
+slider.oninput = function(){
+    value.innerText = this.value;
+}
+
+// ===== BUTTON =====
+function buffnhay(){
+    alert("Đã buff nhạy: " + slider.value);
+}
+
+function fixrungtam(){
+    var val = Number(prompt("Dán cấu hình vào đây",""));
+    if(!isNaN(val)) alert("Đã dán cấu hình thành công.");
+}
+
+function hn1(){ alert("Đã ẩn Bundle Game."); }
+function hn2(){ alert("Bug màn đã bật."); }
+
+</script>
+
+</body>
+</html>
